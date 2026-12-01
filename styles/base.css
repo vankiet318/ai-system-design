@@ -1,0 +1,17 @@
+/* VOICE everyday learning, a calm study desk
+   IDEA a printed course workbook on warm paper: chapter tree, the open sheet, a margin column of notes
+   PICTURE the open chapter sheet with outlined pastel diagrams that step through the mechanism
+   COLOUR paper #f4ebe0, sheet #f9f2e8, ink #1d1b18, pastel green / violet / peach tiles, rust #d0683a for "here"
+   TYPE JetBrains Mono for headings, UI and diagrams; Inter for reading text
+   LAYOUT desktop: chapter tree | sheet | margin notes, each scrolling on its own; tablet drops the notes; phone: drawer */
+/* Design tokens (light + dark) and element defaults */
+:root{color-scheme:light;--paper:#f4ebe0;--sheet:#f9f2e8;--card:#f8f0e6;--card2:#f1e7da;--line:#ddd3c5;--line2:#c6bbac;--edge:#46413b;--ink:#1d1b18;--ink2:#34302b;--muted:#6f6961;--green:#cfe3b2;--green2:#b2d491;--green3:#2f8a43;--gtile:#e8efd9;--violet:#e7ddf5;--vtile:#ebe3f1;--peach:#fcdcbd;--rust:#d0683a;--stage:#faf3e9;--onrust:#fff;
+:root[data-theme=dark]{color-scheme:dark;--paper:#191714;--sheet:#211e1a;--card:#26221e;--card2:#2d2924;--line:#3a352e;--line2:#4d473f;--edge:#d8cdbf;--ink:#efe6da;--ink2:#ddd2c4;--muted:#a59b8e;--green:#3e5130;--green2:#557040;--green3:#8fd18a;--gtile:#2c3524;--violet:#3a3148;--vtile:#2f2938;--peach:#5a3d26;--rust:#e0855a;--stage:#1d1a17;--onrust:#1d1b18;--link:#f0a477}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#191714;--sheet:#211e1a;--card:#26221e;--card2:#2d2924;--line:#3a352e;--line2:#4d473f;--edge:#d8cdbf;--ink:#efe6da;--ink2:#ddd2c4;--muted:#a59b8e;--green:#3e5130;--green2:#557040;--green3:#8fd18a;--gtile:#2c3524;--violet:#3a3148;--vtile:#2f2938;--peach:#5a3d26;--rust:#e0855a;--stage:#1d1a17;--onrust:#1d1b18;--link:#f0a477}}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 Inter,system-ui,sans-serif;overflow:hidden}
+a{color:var(--link)}
+button{font:inherit;color:inherit;cursor:pointer}
+.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+[hidden]{display:none!important}

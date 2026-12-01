@@ -1,0 +1,8 @@
+{
+  "name": "ai-system-design-reader",
+  "private": true,
+  "scripts": {
+    "dev": "node build.js --serve",
+    "build": "node build.js"
+  }
+}

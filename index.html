@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- Chapter text derived from "AI System Design" (c) 2026 Outcome School, Apache License 2.0: http://www.apache.org/licenses/LICENSE-2.0 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI System Design Reader</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/article.css">
+<link rel="stylesheet" href="styles/widgets.css">
+<link rel="stylesheet" href="styles/layout.css">
+</head>
+<body>
+<div class="window">
+  <header class="top">
+    <button class="btn menu" id="menu" aria-label="Chapters">☰</button>
+    <div class="logo"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 10.6V15.4M8.2 19.4V15.4H23.8V18.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><rect x="9" y="2.4" width="14" height="8.6" rx="2.6" fill="#fcdcbd" stroke="currentColor" stroke-width="2"/><rect x="2" y="19.4" width="12.4" height="9" rx="2.6" fill="#b2d491" stroke="currentColor" stroke-width="2"/><rect x="17.6" y="19.4" width="12.4" height="9" rx="2.6" fill="#e7ddf5" stroke="currentColor" stroke-width="2"/></svg>AI System Design<span>&nbsp;· reader</span></div>
+    <div class="sp"></div>
+    <button class="btn t" id="theme" aria-label="Toggle dark mode">◐</button>
+    <button class="btn" id="prev" aria-label="Previous chapter">← <span class="t">Prev</span></button>
+    <button class="btn pri" id="next" aria-label="Next chapter"><span class="t">Next</span> →</button>
+    <div class="pbar" id="pbar"></div>
+  </header>
+  <div class="body">
+    <nav class="side" id="side" aria-label="Chapters"></nav>
+    <main id="main"><div class="sheet"><article id="art"><p class="meta">Loading…</p></article></div></main>
+    <aside class="rail">
+      <div class="card">
+        <h5>Your progress</h5>
+        <div class="big" id="rbig">0<small>/ 23 chapters read</small></div>
+        <div class="cells" id="cells"></div>
+        <p class="last" id="last">Nothing read yet in this browser.</p>
+      </div>
+      <div class="card"><h5>In this chapter</h5><ol class="otl" id="otl"></ol></div>
+      <div class="card keys"><kbd>←</kbd> <kbd>→</kbd> previous / next chapter<br>Animations: ◀ ❚❚ ▶ to step through</div>
+    </aside>
+  </div>
+</div>
+<div class="backdrop" id="backdrop"></div>
+<div class="toast" id="toast" hidden><span id="toastt"></span><button class="btn" id="toastb">Top</button><button class="btn" id="toastx" aria-label="Close">✕</button></div>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/widgets/engine.js"></script>
+<script src="js/widgets/custom.js"></script>
+<script src="js/widgets/registry.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
