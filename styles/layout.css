@@ -12,7 +12,7 @@
 .btn:disabled{opacity:.35;pointer-events:none}
 .btn.pri{background:var(--peach)}
 .menu{display:none}
-.body{display:grid;grid-template-columns:280px minmax(0,1fr) 330px;min-height:0}
+.body{display:grid;grid-template-columns:280px minmax(0,1fr) 330px;grid-template-rows:minmax(0,1fr);min-height:0;overflow:hidden}
 .side{overflow:auto;padding:22px 14px 24px max(18px,env(safe-area-inset-left,0px));scrollbar-width:thin}
 .mod{margin-bottom:16px}
 .mod h4{margin:0 0 6px;font:700 11.5px "JetBrains Mono",monospace;color:var(--muted);letter-spacing:.02em}
