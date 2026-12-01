@@ -11,7 +11,7 @@ function go(i,opt){opt=opt||{};i=Math.max(0,Math.min(CH.length-1,i));closeSide()
   art.querySelectorAll('[data-anim]').forEach(d=>{const def=WIDGETS[d.dataset.anim];if(def)mount(d,def);d.remove()});
   const mm=art.querySelectorAll('code.language-mermaid');if(mm.length)loadMermaid(()=>{mm.forEach(cd=>{const d=document.createElement('div');d.className='mermaid';d.textContent=cd.textContent;cd.parentElement.replaceWith(d)});Promise.resolve().then(()=>mermaid.run({nodes:art.querySelectorAll('.mermaid')})).catch(()=>{})});
   const p=CH[i-1],n=CH[i+1],f=document.createElement('div');f.className='chfoot';
-  f.innerHTML=`<div>${p?`<button class="btn" data-go="${i-1}">← ${esc(p.t)}</button>`:''}</div><div class="mid"><button class="btn" id="mk"></button></div><div class="nx">${n?`<button class="btn pri" data-go="${i+1}">${esc(n.t)} →</button>`:''}</div>`;
+  f.innerHTML=`<div><button class="btn" id="mk"></button></div><div class="nx">${n?`<button class="btn pri" data-go="${i+1}">${esc(n.t)} →</button>`:''}</div>`;
   art.append(f);$('#mk').onclick=()=>markRead(c.f,!S.read.includes(c.f));
   $('#prev').disabled=!p;$('#next').disabled=!n;
   $('#otl').innerHTML=[...art.querySelectorAll('h2,h3')].map(h=>`<li class="${h.tagName.toLowerCase()}" data-h="${h.id}"><button data-jump="${h.id}">${esc(h.textContent)}</button></li>`).join('')||'<li class="last">No sections.</li>';

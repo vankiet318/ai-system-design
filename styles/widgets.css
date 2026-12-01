@@ -21,7 +21,8 @@
 .dg .nd rect.sh{fill:var(--edge);stroke:none}
 .dg .nd text{fill:var(--ink);font:700 12.5px "JetBrains Mono",monospace}
 .dg .nd text.sub{fill:var(--muted);font-weight:400;font-size:11px}
-.dg .ed{fill:none;stroke:var(--line2);stroke-width:2}
+.dg .ed{fill:none;stroke:var(--line2);stroke-width:2;opacity:.6}
+.dg .ed.use,.dg .ed.on{opacity:1}
 .dg .ed.on{stroke:var(--edge);stroke-width:2;stroke-dasharray:6 5;animation:dash .8s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-11}}
 .dg .grp{fill:var(--vtile);stroke:var(--line2);stroke-width:1.5;stroke-dasharray:5 4}
@@ -33,6 +34,8 @@
 .dg .pk .core{fill:var(--rust);stroke:var(--edge);stroke-width:1.2}
 .dg .ah{fill:var(--line2)}
 .dg .ah.on{fill:var(--edge)}
+.dg .pl rect{fill:var(--sheet);stroke:var(--edge);stroke-width:1.3}
+.dg .pl text{fill:var(--ink);font:700 11px "JetBrains Mono",monospace}
 .chips{display:flex;flex-wrap:wrap;gap:5px;min-height:32px}
 .chip{border:1.5px solid var(--line2);border-radius:6px;padding:2px 8px;font:500 13px "JetBrains Mono",monospace;background:var(--sheet);transition:all .3s}
 .chip.hot{background:var(--green);border-color:var(--edge)}

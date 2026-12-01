@@ -32,13 +32,19 @@ function build() {
 
 function serve(port = Number(process.env.PORT) || 5173) {
   const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.md': 'text/markdown', '.png': 'image/png', '.svg': 'image/svg+xml' };
-  require('http').createServer((req, res) => {
+  const server = require('http').createServer((req, res) => {
     const url = decodeURIComponent(req.url.split('?')[0]);
     const file = path.join(ROOT, url === '/' ? 'index.html' : url);
     if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end('Not found'); }
     res.writeHead(200, { 'Content-Type': (types[path.extname(file)] || 'application/octet-stream') + '; charset=utf-8', 'Cache-Control': 'no-store' });
     fs.createReadStream(file).pipe(res);
-  }).listen(port, () => console.log(`Dev server: http://localhost:${port}`));
+  });
+  // port busy (e.g. another dev server still running) -> try the next one
+  server.on('error', err => {
+    if (err.code === 'EADDRINUSE' && port < 5190) { console.log(`Port ${port} is busy, trying ${port + 1}…`); serve(port + 1); }
+    else throw err;
+  });
+  server.listen(port, () => console.log(`Dev server: http://localhost:${port}  (Ctrl+C to stop)`));
 }
 
 if (process.argv.includes('--serve')) serve(); else build();

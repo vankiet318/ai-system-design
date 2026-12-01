@@ -1,5 +1,4 @@
 /* App shell: top bar, chapter tree, main sheet, right rail, toast, responsive rules (keep this file last) */
---bg:var(--sheet);--panel:var(--card);--deep:var(--card2);--sky:var(--green2);--pink:var(--rust);--onbg:var(--gtile);--link:#9a4a22;--green-ok:#b2d491}
 .window{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr)}
 .top{display:flex;align-items:center;gap:12px;height:56px;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));margin-top:env(safe-area-inset-top,0px);border-bottom:1.5px solid var(--line);position:relative}
 .logo{display:flex;align-items:center;gap:10px;font:700 15px "JetBrains Mono",monospace;white-space:nowrap}
@@ -12,8 +11,8 @@
 .btn:disabled{opacity:.35;pointer-events:none}
 .btn.pri{background:var(--peach)}
 .menu{display:none}
-.body{display:grid;grid-template-columns:280px minmax(0,1fr) 330px;grid-template-rows:minmax(0,1fr);min-height:0;overflow:hidden}
-.side{overflow:auto;padding:22px 14px 24px max(18px,env(safe-area-inset-left,0px));scrollbar-width:thin}
+.body{display:grid;grid-template-columns:280px minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:0;overflow:hidden}
+.side{overflow:auto;padding:22px 14px 24px max(18px,env(safe-area-inset-left,0px))}
 .mod{margin-bottom:16px}
 .mod h4{margin:0 0 6px;font:700 11.5px "JetBrains Mono",monospace;color:var(--muted);letter-spacing:.02em}
 .mod ol{list-style:none;margin:0 0 0 6px;padding:0 0 0 14px;border-left:1.5px solid var(--line2)}
@@ -25,9 +24,9 @@
 .mod li.read button i{color:var(--green3)}
 .mod li.cur button{background:var(--sheet);border-color:var(--edge);box-shadow:1.5px 2.5px 0 var(--edge);font-weight:700;color:var(--ink)}
 .mod li.cur button i{color:var(--rust)}
-main{overflow:auto;padding:16px 16px 40px;scroll-behavior:auto}
+main{overflow:auto;padding:16px 0 40px 16px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}
 .sheet{background:var(--sheet);border:1.5px solid var(--line2);border-radius:14px;padding:30px clamp(20px,3.4vw,52px) 40px;min-height:100%}
-.rail{overflow:auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 24px 2px;display:flex;flex-direction:column;gap:14px}
+.rail{position:sticky;top:0;max-height:calc(100dvh - 56px - 56px);overflow:auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 4px 0;display:flex;flex-direction:column;gap:14px}
 .card{background:var(--card);border:1.5px solid var(--line2);border-radius:12px;padding:14px 16px}
 .card h5{margin:0 0 10px;font:700 12px "JetBrains Mono",monospace;color:var(--muted)}
 .big{font:700 30px/1 "JetBrains Mono",monospace;letter-spacing:-.02em}
@@ -50,7 +49,7 @@ main{overflow:auto;padding:16px 16px 40px;scroll-behavior:auto}
 .toast span{flex:1}
 .err{background:var(--peach);border:1.5px solid var(--edge);border-radius:12px;padding:16px}
 .backdrop{display:none}
-@media(max-width:1199px){.body{grid-template-columns:260px minmax(0,1fr)}.rail{display:none}main{padding-right:max(16px,env(safe-area-inset-right,0px))}}
+@media(max-width:1199px){.body{grid-template-columns:260px minmax(0,1fr)}.rail{display:none}main{grid-template-columns:minmax(0,1fr);padding-right:max(16px,env(safe-area-inset-right,0px))}}
 @media(max-width:899px){.body{grid-template-columns:minmax(0,1fr)}.menu{display:inline-flex}.side{position:fixed;z-index:45;top:0;bottom:0;left:0;width:min(320px,86vw);background:var(--paper);border-right:1.5px solid var(--edge);padding-top:calc(18px + env(safe-area-inset-top,0px));transform:translateX(-105%);transition:transform .3s}.side.open{transform:none}.backdrop.open{display:block;position:fixed;inset:0;z-index:44;background:rgba(0,0,0,.25)}main{padding:10px max(10px,env(safe-area-inset-right,0px)) 30px max(10px,env(safe-area-inset-left,0px))}.logo span{display:none}}
-@media(max-width:600px){body{font-size:15.5px}.sheet{padding:22px 16px 30px}.chfoot{grid-template-columns:1fr 1fr}.chfoot .mid{grid-column:1/-1;grid-row:1}.bins{grid-template-columns:1fr}article table{font-size:13px}article th,article td{padding:6px}.top .btn.t,.top .btn .t{display:none}}
+@media(max-width:600px){body{font-size:15.5px}.sheet{padding:22px 16px 30px}.bins{grid-template-columns:1fr}article table{font-size:13px}article th,article td{padding:6px}.top .btn.t,.top .btn .t{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

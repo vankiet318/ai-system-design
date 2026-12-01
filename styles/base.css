@@ -5,7 +5,7 @@
    TYPE JetBrains Mono for headings, UI and diagrams; Inter for reading text
    LAYOUT desktop: chapter tree | sheet | margin notes, each scrolling on its own; tablet drops the notes; phone: drawer */
 /* Design tokens (light + dark) and element defaults */
-:root{color-scheme:light;--paper:#f4ebe0;--sheet:#f9f2e8;--card:#f8f0e6;--card2:#f1e7da;--line:#ddd3c5;--line2:#c6bbac;--edge:#46413b;--ink:#1d1b18;--ink2:#34302b;--muted:#6f6961;--green:#cfe3b2;--green2:#b2d491;--green3:#2f8a43;--gtile:#e8efd9;--violet:#e7ddf5;--vtile:#ebe3f1;--peach:#fcdcbd;--rust:#d0683a;--stage:#faf3e9;--onrust:#fff;
+:root{color-scheme:light;--paper:#f4ebe0;--sheet:#f9f2e8;--card:#f8f0e6;--card2:#f1e7da;--line:#ddd3c5;--line2:#c6bbac;--edge:#46413b;--ink:#1d1b18;--ink2:#34302b;--muted:#6f6961;--green:#cfe3b2;--green2:#b2d491;--green3:#2f8a43;--gtile:#e8efd9;--violet:#e7ddf5;--vtile:#ebe3f1;--peach:#fcdcbd;--rust:#d0683a;--stage:#faf3e9;--onrust:#fff;--bg:var(--sheet);--panel:var(--card);--deep:var(--card2);--sky:var(--green2);--pink:var(--rust);--onbg:var(--gtile);--link:#9a4a22;--green-ok:#b2d491}
 :root[data-theme=dark]{color-scheme:dark;--paper:#191714;--sheet:#211e1a;--card:#26221e;--card2:#2d2924;--line:#3a352e;--line2:#4d473f;--edge:#d8cdbf;--ink:#efe6da;--ink2:#ddd2c4;--muted:#a59b8e;--green:#3e5130;--green2:#557040;--green3:#8fd18a;--gtile:#2c3524;--violet:#3a3148;--vtile:#2f2938;--peach:#5a3d26;--rust:#e0855a;--stage:#1d1a17;--onrust:#1d1b18;--link:#f0a477}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#191714;--sheet:#211e1a;--card:#26221e;--card2:#2d2924;--line:#3a352e;--line2:#4d473f;--edge:#d8cdbf;--ink:#efe6da;--ink2:#ddd2c4;--muted:#a59b8e;--green:#3e5130;--green2:#557040;--green3:#8fd18a;--gtile:#2c3524;--violet:#3a3148;--vtile:#2f2938;--peach:#5a3d26;--rust:#e0855a;--stage:#1d1a17;--onrust:#1d1b18;--link:#f0a477}}
 *{box-sizing:border-box;min-width:0}
@@ -15,3 +15,11 @@ a{color:var(--link)}
 button{font:inherit;color:inherit;cursor:pointer}
 .mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
 [hidden]{display:none!important}
+/* scrollbars in the theme colours: Chrome/Edge/Safari use ::-webkit-scrollbar, Firefox uses scrollbar-color */
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--line2);border:3px solid var(--paper);border-radius:8px}
+::-webkit-scrollbar-thumb:hover{background:var(--muted)}
+::-webkit-scrollbar-corner{background:transparent}
+.sheet ::-webkit-scrollbar-thumb,.card ::-webkit-scrollbar-thumb{border-color:var(--sheet)}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:var(--line2) transparent}}
